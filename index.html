@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squall Timer</title>
+    <meta name="description" content="スコールと一緒に時間を管理しよう">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Orbitron:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Squall Timer</h1>
+            <p class="subtitle">── 俺と一緒に、時間を刻もう ──</p>
+        </header>
+
+        <!-- モード切替 -->
+        <div class="mode-switcher">
+            <button id="mode-timer" class="mode-btn active">⏱️ タイマー</button>
+            <button id="mode-countdown" class="mode-btn">📅 カウントダウン</button>
+        </div>
+
+        <main class="card">
+            <!-- スコールイラスト -->
+            <div class="squall-display">
+                <div id="squall-image" class="squall-image"></div>
+                <p id="squall-comment" class="squall-comment">……何か始めるか？</p>
+            </div>
+
+            <!-- タイマー表示 -->
+            <div id="timer-display" class="timer-display">
+                <span id="time-display" class="time-text">00:00</span>
+            </div>
+
+            <!-- タイマーモード設定 -->
+            <div id="timer-controls" class="controls">
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-minutes="1">1分</button>
+                    <button class="preset-btn" data-minutes="5">5分</button>
+                    <button class="preset-btn" data-minutes="10">10分</button>
+                    <button class="preset-btn" data-minutes="25">25分</button>
+                    <button class="preset-btn" data-minutes="60">60分</button>
+                </div>
+                <div class="custom-time">
+                    <input type="number" id="custom-minutes" min="1" max="999" placeholder="分">
+                    <button id="set-custom" class="secondary-btn">設定</button>
+                </div>
+                <div class="action-buttons">
+                    <button id="start-btn" class="primary-btn">▶ 開始</button>
+                    <button id="pause-btn" class="primary-btn hidden">⏸ 一時停止</button>
+                    <button id="reset-btn" class="secondary-btn">↺ リセット</button>
+                </div>
+            </div>
+
+            <!-- カウントダウンモード設定 -->
+            <div id="countdown-controls" class="controls hidden">
+                <div class="countdown-input">
+                    <label for="countdown-name">イベント名</label>
+                    <input type="text" id="countdown-name" placeholder="例: 記念日">
+                </div>
+                <div class="countdown-input">
+                    <label for="countdown-date">日時</label>
+                    <input type="datetime-local" id="countdown-date">
+                </div>
+                <div class="action-buttons">
+                    <button id="set-countdown" class="primary-btn">📅 カウントダウン設定</button>
+                    <button id="clear-countdown" class="secondary-btn">クリア</button>
+                </div>
+                <div id="saved-countdowns" class="saved-countdowns"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Made with 💙 for あい</p>
+        </footer>
+    </div>
+
+    <!-- 通知音（後で差し替え可能） -->
+    <audio id="alarm-sound" preload="auto">
+        <source
+            src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2teleQorU6nm2s9+Jgw3Y8DcxYtKC0hn1+TJfiYLN2PA3cWKSgtIZ9fkyX4mCzdiwd3Fi0kLSGfX5cl+Jgs3YsHdxYtJC0ho1+XJfyYLN2LB3cWLSQtIaNflyX8mCzdjwd7Fi0kLSGjY5cl/Jgs3Y8LexYxJC0ho2OXJfyYLN2PC3saMSQtJaNjlyX8mCzdjwt7GjEkLSWnY5cp/Jgs3Y8LexoxJC0lp2eXKfyYLN2TC3saMSQtJadnlyn8mCzdk"
+            type="audio/wav">
+    </audio>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
